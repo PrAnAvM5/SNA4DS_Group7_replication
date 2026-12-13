@@ -52,6 +52,7 @@ and `WDI` and `countrycode` for script 01. Functions are called as `package::fun
 - `output_supporting/`: nested models (M1–M4), robustness checks with alternative tie rules (D1–D3) and specifications (E1–E2), comparison tables, model summaries and MCMC diagnostics
 - `output_threshold_selection/`: the three sent-home ratio plots
 - `report/`: the final report
+- `submissions/`: the two data-assessment forms. Submission 1 (18 Oct) used 180 countries, including four units that are not UN member states; the revised Submission 2 (6 Nov) uses the 176 UN member states analysed here
 
 ## References
 
