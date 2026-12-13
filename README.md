@@ -22,37 +22,52 @@ least 150,000 inhabitants in 2015 (→ 176). For modelling, the four countries w
 GDP data are removed (→ 172). A directed tie A → B exists when the women born in A who
 live in B are at least 0.01% of A's female population and at least 100 women.
 
-## Scripts (run in this order)
+## How to run
 
-Set the working directory to this folder before running a script.
+1. Download or clone this repository and open R (or RStudio) in its folder, or set the
+   working directory to it, e.g. `setwd("path/to/SNA4DS_Group7_replication")`.
+   All paths in the scripts are relative to this folder.
+2. Install the packages (once):
 
-| Script | What it does | Writes |
-|---|---|---|
-| `01_build_enriched_dataset.R` | Combines the three sources and applies the two country filters | `build/` |
-| `02_threshold_selection.R` | Sent-home ratio heatmap, distribution and women-needed plot | `output_threshold_selection/` |
-| `03_Dataset_Descriptives.Rmd` | Tie rule, analysed network and descriptive statistics (knitted version: `03_Dataset_Descriptives.html`) | knitted HTML |
-| `04_model_final.R` | Final ERGM, MCMC diagnostics, goodness of fit, VIF | `output/` |
-| `05_supporting_models.R` | Nested models and robustness checks | `output_supporting/` |
+```r
+install.packages(c("ergm", "network", "sna", "igraph", "texreg", "ggplot2", "scales",
+                   "knitr", "rmarkdown", "WDI", "countrycode", "remotes"))
+remotes::install_github("SNAnalyst/snafun")   # snafun is installed from GitHub
+```
 
-- Script 01 downloads the World Bank data at run time, so values may differ slightly if
-  the World Bank has revised them. It writes to `build/` and does not overwrite
-  `output/un_migration_2015_enriched.rds`, which is the exact dataset used in the analyses.
-- Scripts 02–05 run from the files in `output/` without internet access.
-- Script 04 takes a long time (MCMC estimation). The fitted model is included as
-  `output/m_final.rds`, so script 05 can be run without refitting the final model.
+3. Run the scripts in the order below. Each script can also be run on its own, because
+   all the files it needs are already in the repository.
 
-## R packages
+| Script | What it does | Reads | Writes |
+|---|---|---|---|
+| `01_build_enriched_dataset.R` | Combines the three sources and applies the two country filters | `build/` + World Bank (internet) | `build/` |
+| `02_threshold_selection.R` | Sent-home ratio heatmap, distribution and women-needed plot | `output/` | `output_threshold_selection/` |
+| `03_Dataset_Descriptives.Rmd` | Tie rule, analysed network and descriptive statistics (knit it; knitted version: `03_Dataset_Descriptives.html`) | `output/` | HTML file |
+| `04_model_final.R` | Final ERGM, MCMC diagnostics, goodness of fit, VIF | `output/` | `output/` |
+| `05_supporting_models.R` | Nested models and robustness checks | `output/` | `output_supporting/` |
 
-`ergm`, `network`, `snafun`, `igraph`, `sna`, `texreg`, `ggplot2`, `scales`, `knitr` and `rmarkdown`
-(scripts 02–05), plus `WDI` and `countrycode` (script 01). Functions are called as
-`package::function()`, so no `library()` calls are needed. Tested with R 4.3 and ergm 4.6.
+Notes:
+
+- Script 01 downloads the World Bank data, so it needs internet access. It writes to
+  `build/` and does not overwrite `output/un_migration_2015_enriched.rds`, the dataset
+  used in all analyses. We checked that the rebuilt dataset is identical to it.
+- Scripts 02–05 need no internet access.
+- Scripts 04 and 05 estimate ERGMs by MCMC and take a long time. All fitted models are
+  included as `.rds` files (`output/m_final.rds`, `output_supporting/*.rds`), so the
+  results can be inspected without refitting, e.g. `summary(readRDS("output/m_final.rds"))`.
+- The models run 6 MCMC chains in parallel (`CORES <- 6` at the top of scripts 04 and 05).
+  On a computer with fewer cores they still run, only more slowly.
+- Estimates are reproducible with the fixed seed (1011), the same number of cores and the
+  same package versions. The final model was estimated with ergm 4.12.0; other versions
+  may give slightly different numbers.
+- All functions are called as `package::function()`, so no `library()` calls are needed.
 
 ## Results
 
 - `output/`: final model (`m_final.rds`), summary with odds ratios, MCMC diagnostics (text and plots), goodness-of-fit output and plots, variance inflation factors
 - `output_supporting/`: nested models (M1–M4), robustness checks with alternative tie rules (D1–D3) and specifications (E1–E2), comparison tables, model summaries and MCMC diagnostics
 - `output_threshold_selection/`: the three sent-home ratio plots
-- `report/`: the final report
+- `report/`: the final report (PDF)
 - `submissions/`: the two data-assessment forms. Submission 1 (18 Oct) used 180 countries, including four units that are not UN member states; the revised Submission 2 (6 Nov) uses the 176 UN member states analysed here
 
 ## References
