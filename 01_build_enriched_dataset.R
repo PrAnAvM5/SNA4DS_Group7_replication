@@ -63,12 +63,24 @@ wb_ind <- c(
   pop80_f = "SP.POP.80UP.FE.5Y", pop80_m = "SP.POP.80UP.MA.5Y",
   pop_f = "SP.POP.TOTL.FE.IN", pop_m = "SP.POP.TOTL.MA.IN")
 
-wb <- WDI::WDI(country = "all", indicator = wb_ind, start = YEAR - 3, end = YEAR + 3)
-if (!"iso3c" %in% names(wb)) wb$iso3c <- countrycode::countrycode(wb$iso2c, "iso2c", "iso3c", warn = FALSE)
-wb <- wb[order(abs(wb$year - YEAR), wb$year), ]          # closest year first (earlier on ties)
-for (v in names(wb_ind)) {                               # first non-missing value = closest year
-  ok <- !is.na(wb[[v]])
-  nodes[[v]] <- wb[[v]][ok][match(nodes$iso3, wb$iso3c[ok])]
+# Downloaded one indicator at a time; the World Bank server sometimes times out,
+# so each download is retried up to 5 times before the script stops.
+options(timeout = 300)
+for (v in names(wb_ind)) {
+  wb <- NULL
+  for (attempt in 1:5) {
+    wb <- tryCatch(suppressWarnings(WDI::WDI(country = "all", indicator = wb_ind[v],
+                                             start = YEAR - 3, end = YEAR + 3)),
+                   error = function(e) NULL)
+    if (!is.null(wb) && v %in% names(wb)) break
+    message("Retrying ", wb_ind[[v]], " (attempt ", attempt, " failed)")
+    Sys.sleep(10)
+  }
+  if (is.null(wb) || !v %in% names(wb)) stop("Could not download ", wb_ind[[v]], ". Run the script again later.")
+  if (!"iso3c" %in% names(wb)) wb$iso3c <- countrycode::countrycode(wb$iso2c, "iso2c", "iso3c", warn = FALSE)
+  wb <- wb[!is.na(wb[[v]]), ]
+  wb <- wb[order(abs(wb$year - YEAR), wb$year), ]        # closest year first (earlier on ties)
+  nodes[[v]] <- wb[[v]][match(nodes$iso3, wb$iso3c)]     # first match = closest year
 }
 nodes$pop80_share <- with(nodes, (pop80_f * pop_f + pop80_m * pop_m) / (pop_f + pop_m))
 nodes[c("pop80_f", "pop80_m", "pop_f", "pop_m")] <- NULL
