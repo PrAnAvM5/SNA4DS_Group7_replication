@@ -1,0 +1,707 @@
+Sample statistics summary:
+
+Iterations = 1000001:13750001
+Thinning interval = 50000 
+Number of chains = 6 
+Sample size per chain = 256 
+
+1. Empirical mean and standard deviation for each variable,
+   plus standard error of the mean:
+
+                                         Mean      SD Naive SE
+edges                                  2.3314  44.819  1.14358
+nodeocov.scale(female_vulnerable_emp) -1.8138  47.783  1.21920
+gwesp.OTP.fixed.1                      4.6694 126.335  3.22350
+nodeocov.scale(log(gdppc_ppp))         2.1942  46.075  1.17562
+nodeicov.scale(log(gdppc_ppp))         6.2033  44.591  1.13776
+nodeocov.scale(log(population))       -7.6427  44.191  1.12755
+nodeicov.scale(log(population))        0.7368  45.588  1.16319
+edgecov.log_dist_km                   16.8168 379.068  9.67212
+gwideg.fixed.1                        -0.1826   3.729  0.09515
+                                      Time-series SE
+edges                                        1.56804
+nodeocov.scale(female_vulnerable_emp)        1.38509
+gwesp.OTP.fixed.1                            4.48768
+nodeocov.scale(log(gdppc_ppp))               1.35182
+nodeicov.scale(log(gdppc_ppp))               1.42339
+nodeocov.scale(log(population))              1.46988
+nodeicov.scale(log(population))              1.56247
+edgecov.log_dist_km                         13.26260
+gwideg.fixed.1                               0.09989
+
+2. Quantiles for each variable:
+
+                                         2.5%      25%      50%
+edges                                  -87.62  -28.000  4.50000
+nodeocov.scale(female_vulnerable_emp)  -93.01  -34.101 -1.20924
+gwesp.OTP.fixed.1                     -241.59  -83.323  8.66903
+nodeocov.scale(log(gdppc_ppp))         -85.88  -29.213  0.87264
+nodeicov.scale(log(gdppc_ppp))         -79.31  -24.244  6.46276
+nodeocov.scale(log(population))        -93.62  -37.125 -9.69762
+nodeicov.scale(log(population))        -93.98  -28.694  1.70213
+edgecov.log_dist_km                   -733.98 -241.096 26.46658
+gwideg.fixed.1                          -7.39   -2.714 -0.01736
+                                          75%   97.5%
+edges                                  32.000  89.000
+nodeocov.scale(female_vulnerable_emp)  29.710  91.235
+gwesp.OTP.fixed.1                      88.570 240.787
+nodeocov.scale(log(gdppc_ppp))         32.875  90.785
+nodeicov.scale(log(gdppc_ppp))         35.115  99.154
+nodeocov.scale(log(population))        22.395  83.280
+nodeicov.scale(log(population))        30.578  86.264
+edgecov.log_dist_km                   265.877 757.662
+gwideg.fixed.1                          2.337   7.159
+
+
+Are sample statistics significantly different from observed?
+               edges nodeocov.scale(female_vulnerable_emp)
+diff.      2.3313802                            -1.8137588
+test stat. 1.5216141                            -1.3479564
+P-val.     0.1281058                             0.1776724
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+diff.              4.6694489                     2.19416542
+test stat.         1.0719791                     1.74601338
+P-val.             0.2837294                     0.08080863
+           nodeicov.scale(log(gdppc_ppp))
+diff.                        6.203320e+00
+test stat.                   4.541708e+00
+P-val.                       5.580031e-06
+           nodeocov.scale(log(population))
+diff.                        -7.642681e+00
+test stat.                   -5.322438e+00
+P-val.                        1.023859e-07
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+diff.                            0.7368241          16.8167567
+test stat.                       0.4817926           1.2946634
+P-val.                           0.6299533           0.1954364
+           gwideg.fixed.1       (Omni)
+diff.         -0.18257575           NA
+test stat.    -1.84970795 6.382540e+01
+P-val.         0.06435565 5.962496e-10
+
+Sample statistics cross-correlations:
+                                            edges
+edges                                  1.00000000
+nodeocov.scale(female_vulnerable_emp)  0.08353920
+gwesp.OTP.fixed.1                      0.98776991
+nodeocov.scale(log(gdppc_ppp))        -0.04784972
+nodeicov.scale(log(gdppc_ppp))         0.66623125
+nodeocov.scale(log(population))        0.33981743
+nodeicov.scale(log(population))        0.42421739
+edgecov.log_dist_km                    0.99232680
+gwideg.fixed.1                         0.33025160
+                                      nodeocov.scale(female_vulnerable_emp)
+edges                                                           0.083539203
+nodeocov.scale(female_vulnerable_emp)                           1.000000000
+gwesp.OTP.fixed.1                                               0.059342063
+nodeocov.scale(log(gdppc_ppp))                                 -0.872273268
+nodeicov.scale(log(gdppc_ppp))                                 -0.022832843
+nodeocov.scale(log(population))                                 0.221366948
+nodeicov.scale(log(population))                                 0.180401654
+edgecov.log_dist_km                                             0.087280449
+gwideg.fixed.1                                                  0.009841527
+                                      gwesp.OTP.fixed.1
+edges                                        0.98776991
+nodeocov.scale(female_vulnerable_emp)        0.05934206
+gwesp.OTP.fixed.1                            1.00000000
+nodeocov.scale(log(gdppc_ppp))              -0.01788647
+nodeicov.scale(log(gdppc_ppp))               0.66162166
+nodeocov.scale(log(population))              0.36847079
+nodeicov.scale(log(population))              0.42766104
+edgecov.log_dist_km                          0.97775499
+gwideg.fixed.1                               0.29152495
+                                      nodeocov.scale(log(gdppc_ppp))
+edges                                                    -0.04784972
+nodeocov.scale(female_vulnerable_emp)                    -0.87227327
+gwesp.OTP.fixed.1                                        -0.01788647
+nodeocov.scale(log(gdppc_ppp))                            1.00000000
+nodeicov.scale(log(gdppc_ppp))                            0.07369118
+nodeocov.scale(log(population))                          -0.16682046
+nodeicov.scale(log(population))                          -0.16388524
+edgecov.log_dist_km                                      -0.04907506
+gwideg.fixed.1                                            0.01025407
+                                      nodeicov.scale(log(gdppc_ppp))
+edges                                                     0.66623125
+nodeocov.scale(female_vulnerable_emp)                    -0.02283284
+gwesp.OTP.fixed.1                                         0.66162166
+nodeocov.scale(log(gdppc_ppp))                            0.07369118
+nodeicov.scale(log(gdppc_ppp))                            1.00000000
+nodeocov.scale(log(population))                           0.02856679
+nodeicov.scale(log(population))                           0.08546616
+edgecov.log_dist_km                                       0.68031069
+gwideg.fixed.1                                           -0.16251471
+                                      nodeocov.scale(log(population))
+edges                                                      0.33981743
+nodeocov.scale(female_vulnerable_emp)                      0.22136695
+gwesp.OTP.fixed.1                                          0.36847079
+nodeocov.scale(log(gdppc_ppp))                            -0.16682046
+nodeicov.scale(log(gdppc_ppp))                             0.02856679
+nodeocov.scale(log(population))                            1.00000000
+nodeicov.scale(log(population))                            0.28475931
+edgecov.log_dist_km                                        0.37622490
+gwideg.fixed.1                                             0.26446514
+                                      nodeicov.scale(log(population))
+edges                                                      0.42421739
+nodeocov.scale(female_vulnerable_emp)                      0.18040165
+gwesp.OTP.fixed.1                                          0.42766104
+nodeocov.scale(log(gdppc_ppp))                            -0.16388524
+nodeicov.scale(log(gdppc_ppp))                             0.08546616
+nodeocov.scale(log(population))                            0.28475931
+nodeicov.scale(log(population))                            1.00000000
+edgecov.log_dist_km                                        0.46523257
+gwideg.fixed.1                                             0.02132263
+                                      edgecov.log_dist_km
+edges                                          0.99232680
+nodeocov.scale(female_vulnerable_emp)          0.08728045
+gwesp.OTP.fixed.1                              0.97775499
+nodeocov.scale(log(gdppc_ppp))                -0.04907506
+nodeicov.scale(log(gdppc_ppp))                 0.68031069
+nodeocov.scale(log(population))                0.37622490
+nodeicov.scale(log(population))                0.46523257
+edgecov.log_dist_km                            1.00000000
+gwideg.fixed.1                                 0.31098806
+                                      gwideg.fixed.1
+edges                                    0.330251602
+nodeocov.scale(female_vulnerable_emp)    0.009841527
+gwesp.OTP.fixed.1                        0.291524954
+nodeocov.scale(log(gdppc_ppp))           0.010254068
+nodeicov.scale(log(gdppc_ppp))          -0.162514710
+nodeocov.scale(log(population))          0.264465143
+nodeicov.scale(log(population))          0.021322632
+edgecov.log_dist_km                      0.310988061
+gwideg.fixed.1                           1.000000000
+
+Sample statistics auto-correlation:
+Chain 1 
+                 edges nodeocov.scale(female_vulnerable_emp)
+Lag 0       1.00000000                            1.00000000
+Lag 50000   0.22327854                            0.13073765
+Lag 1e+05   0.08395264                            0.08092522
+Lag 150000 -0.02963888                            0.03945889
+Lag 2e+05  -0.01638788                           -0.08333204
+Lag 250000 -0.11563170                           -0.10905277
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0             1.00000000                     1.00000000
+Lag 50000         0.20062626                     0.20395696
+Lag 1e+05         0.08132270                     0.13905370
+Lag 150000       -0.04888888                     0.03383515
+Lag 2e+05        -0.02329901                    -0.05200535
+Lag 250000       -0.10888578                    -0.14956262
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                         1.000000000
+Lag 50000                     0.054098898
+Lag 1e+05                     0.151165879
+Lag 150000                    0.055898136
+Lag 2e+05                    -0.002922113
+Lag 250000                   -0.041248074
+           nodeocov.scale(log(population))
+Lag 0                           1.00000000
+Lag 50000                       0.13932174
+Lag 1e+05                       0.06711527
+Lag 150000                      0.06130822
+Lag 2e+05                      -0.10957892
+Lag 250000                     -0.01695642
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                           1.00000000         1.000000000
+Lag 50000                       0.21358159         0.225680307
+Lag 1e+05                       0.10916921         0.100297950
+Lag 150000                      0.02201344        -0.025447674
+Lag 2e+05                       0.11607534        -0.006745098
+Lag 250000                      0.10460954        -0.109105393
+           gwideg.fixed.1
+Lag 0         1.000000000
+Lag 50000    -0.067306450
+Lag 1e+05    -0.037871773
+Lag 150000   -0.013530440
+Lag 2e+05     0.037939857
+Lag 250000    0.001581272
+Chain 2 
+                edges nodeocov.scale(female_vulnerable_emp)
+Lag 0      1.00000000                            1.00000000
+Lag 50000  0.19063509                            0.14214648
+Lag 1e+05  0.20329549                            0.08215354
+Lag 150000 0.14236494                            0.11481848
+Lag 2e+05  0.09007981                            0.11394329
+Lag 250000 0.03289511                            0.06807729
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0             1.00000000                     1.00000000
+Lag 50000         0.15711262                     0.15789864
+Lag 1e+05         0.18809622                     0.09621249
+Lag 150000        0.12256683                     0.09846664
+Lag 2e+05         0.06444466                     0.15556896
+Lag 250000        0.02492259                     0.05902497
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                         1.000000000
+Lag 50000                     0.174896200
+Lag 1e+05                     0.072819190
+Lag 150000                    0.111229141
+Lag 2e+05                     0.006928585
+Lag 250000                    0.053150392
+           nodeocov.scale(log(population))
+Lag 0                           1.00000000
+Lag 50000                       0.20681552
+Lag 1e+05                       0.18604015
+Lag 150000                      0.11458363
+Lag 2e+05                       0.14583735
+Lag 250000                      0.02623346
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                           1.00000000          1.00000000
+Lag 50000                       0.23548309          0.19256763
+Lag 1e+05                       0.10199799          0.18846091
+Lag 150000                      0.06800136          0.13956047
+Lag 2e+05                       0.03293026          0.10073712
+Lag 250000                      0.02026143          0.03590725
+           gwideg.fixed.1
+Lag 0         1.000000000
+Lag 50000    -0.005550622
+Lag 1e+05     0.192817786
+Lag 150000    0.063305983
+Lag 2e+05     0.097732403
+Lag 250000   -0.031529767
+Chain 3 
+                edges nodeocov.scale(female_vulnerable_emp)
+Lag 0      1.00000000                            1.00000000
+Lag 50000  0.26797130                            0.09724795
+Lag 1e+05  0.03690109                           -0.01422830
+Lag 150000 0.08948693                           -0.04200454
+Lag 2e+05  0.07410616                           -0.06978208
+Lag 250000 0.04801884                            0.07530569
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0             1.00000000                   1.000000e+00
+Lag 50000         0.26159132                   6.512744e-02
+Lag 1e+05         0.02583454                  -1.948140e-02
+Lag 150000        0.06659719                   2.642795e-04
+Lag 2e+05         0.06918379                   5.117744e-05
+Lag 250000        0.03465459                   1.491073e-01
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                         1.000000000
+Lag 50000                     0.191283111
+Lag 1e+05                     0.086126345
+Lag 150000                    0.096385608
+Lag 2e+05                     0.007685355
+Lag 250000                    0.005920130
+           nodeocov.scale(log(population))
+Lag 0                           1.00000000
+Lag 50000                       0.22596144
+Lag 1e+05                       0.07398714
+Lag 150000                      0.15083876
+Lag 2e+05                       0.07357734
+Lag 250000                      0.04352667
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                          1.000000000          1.00000000
+Lag 50000                      0.160692262          0.29241213
+Lag 1e+05                      0.130871203          0.06366999
+Lag 150000                     0.123172795          0.11230106
+Lag 2e+05                      0.006158269          0.09153201
+Lag 250000                     0.186921414          0.06377722
+           gwideg.fixed.1
+Lag 0          1.00000000
+Lag 50000      0.01057468
+Lag 1e+05      0.05652372
+Lag 150000    -0.02026672
+Lag 2e+05     -0.04079764
+Lag 250000    -0.01279100
+Chain 4 
+                edges nodeocov.scale(female_vulnerable_emp)
+Lag 0      1.00000000                           1.000000000
+Lag 50000  0.16458354                           0.194195922
+Lag 1e+05  0.11188509                           0.016595003
+Lag 150000 0.02903187                          -0.008372121
+Lag 2e+05  0.16326982                          -0.043166822
+Lag 250000 0.07231199                          -0.028968422
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0             1.00000000                     1.00000000
+Lag 50000         0.12506802                     0.14984950
+Lag 1e+05         0.08884039                    -0.01787282
+Lag 150000        0.01054501                     0.06765806
+Lag 2e+05         0.17542519                    -0.04142782
+Lag 250000        0.04897836                    -0.08977954
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                          1.00000000
+Lag 50000                      0.25966194
+Lag 1e+05                      0.23644006
+Lag 150000                     0.07300868
+Lag 2e+05                      0.09460365
+Lag 250000                     0.08476791
+           nodeocov.scale(log(population))
+Lag 0                          1.000000000
+Lag 50000                      0.147172292
+Lag 1e+05                      0.004010722
+Lag 150000                     0.079451900
+Lag 2e+05                      0.086731576
+Lag 250000                     0.007442333
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                           1.00000000          1.00000000
+Lag 50000                       0.16760270          0.19745942
+Lag 1e+05                       0.09515380          0.12950416
+Lag 150000                      0.03346450          0.04932241
+Lag 2e+05                       0.05856384          0.15619715
+Lag 250000                      0.07911521          0.07252017
+           gwideg.fixed.1
+Lag 0          1.00000000
+Lag 50000     -0.01451382
+Lag 1e+05      0.02643847
+Lag 150000    -0.01970427
+Lag 2e+05     -0.05486331
+Lag 250000    -0.01163171
+Chain 5 
+                edges nodeocov.scale(female_vulnerable_emp)
+Lag 0      1.00000000                            1.00000000
+Lag 50000  0.14489337                            0.10546050
+Lag 1e+05  0.17655264                            0.11412180
+Lag 150000 0.14594189                           -0.00428591
+Lag 2e+05  0.03483663                            0.11571213
+Lag 250000 0.11085786                            0.03643913
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0             1.00000000                     1.00000000
+Lag 50000         0.10678214                     0.04716551
+Lag 1e+05         0.17132943                     0.09942307
+Lag 150000        0.12893111                    -0.03010951
+Lag 2e+05         0.02409593                     0.10119502
+Lag 250000        0.11441265                     0.07929426
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                          1.00000000
+Lag 50000                      0.15846305
+Lag 1e+05                      0.10991660
+Lag 150000                     0.04808601
+Lag 2e+05                      0.09728274
+Lag 250000                     0.06498651
+           nodeocov.scale(log(population))
+Lag 0                           1.00000000
+Lag 50000                       0.18266779
+Lag 1e+05                       0.09412009
+Lag 150000                     -0.06167111
+Lag 2e+05                      -0.01562757
+Lag 250000                     -0.05600042
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                           1.00000000          1.00000000
+Lag 50000                       0.12344054          0.13533049
+Lag 1e+05                       0.11743767          0.15279487
+Lag 150000                      0.13294390          0.12448120
+Lag 2e+05                      -0.04220060          0.01451741
+Lag 250000                      0.05365236          0.08556735
+           gwideg.fixed.1
+Lag 0          1.00000000
+Lag 50000      0.06949302
+Lag 1e+05     -0.10523604
+Lag 150000    -0.03488137
+Lag 2e+05     -0.07147142
+Lag 250000    -0.08834622
+Chain 6 
+                  edges nodeocov.scale(female_vulnerable_emp)
+Lag 0       1.000000000                            1.00000000
+Lag 50000   0.114727498                            0.16795959
+Lag 1e+05  -0.042890753                            0.07934213
+Lag 150000  0.004658547                            0.08289075
+Lag 2e+05   0.043245204                            0.07225495
+Lag 250000  0.055595922                           -0.03567950
+           gwesp.OTP.fixed.1 nodeocov.scale(log(gdppc_ppp))
+Lag 0            1.000000000                     1.00000000
+Lag 50000        0.097762095                     0.09825659
+Lag 1e+05       -0.035745060                     0.06176618
+Lag 150000       0.003902519                     0.04266875
+Lag 2e+05        0.045585305                     0.06436073
+Lag 250000       0.055298904                    -0.02916756
+           nodeicov.scale(log(gdppc_ppp))
+Lag 0                         1.000000000
+Lag 50000                     0.048955519
+Lag 1e+05                    -0.005031805
+Lag 150000                    0.073618221
+Lag 2e+05                     0.059033125
+Lag 250000                    0.034779523
+           nodeocov.scale(log(population))
+Lag 0                          1.000000000
+Lag 50000                      0.260928597
+Lag 1e+05                      0.008323632
+Lag 150000                    -0.020477653
+Lag 2e+05                     -0.028684446
+Lag 250000                     0.098478834
+           nodeicov.scale(log(population)) edgecov.log_dist_km
+Lag 0                           1.00000000          1.00000000
+Lag 50000                       0.22053828          0.12382954
+Lag 1e+05                       0.11277812         -0.04694022
+Lag 150000                      0.05825566          0.02115285
+Lag 2e+05                      -0.05503201          0.04453563
+Lag 250000                     -0.04631747          0.04962112
+           gwideg.fixed.1
+Lag 0          1.00000000
+Lag 50000      0.09770612
+Lag 1e+05     -0.01084411
+Lag 150000    -0.03342422
+Lag 2e+05      0.10101852
+Lag 250000    -0.07874014
+
+Sample statistics burn-in diagnostic (Geweke):
+Chain 1 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                          -0.02606955 
+nodeocov.scale(female_vulnerable_emp) 
+                          -0.29980771 
+                    gwesp.OTP.fixed.1 
+                          -0.02683601 
+       nodeocov.scale(log(gdppc_ppp)) 
+                           0.27153824 
+       nodeicov.scale(log(gdppc_ppp)) 
+                          -0.07437884 
+      nodeocov.scale(log(population)) 
+                           0.37962445 
+      nodeicov.scale(log(population)) 
+                           1.35008216 
+                  edgecov.log_dist_km 
+                           0.47916047 
+                       gwideg.fixed.1 
+                          -0.41099796 
+
+Individual P-values (lower = worse):
+                                edges 
+                            0.9792019 
+nodeocov.scale(female_vulnerable_emp) 
+                            0.7643238 
+                    gwesp.OTP.fixed.1 
+                            0.9785905 
+       nodeocov.scale(log(gdppc_ppp)) 
+                            0.7859771 
+       nodeicov.scale(log(gdppc_ppp)) 
+                            0.9407089 
+      nodeocov.scale(log(population)) 
+                            0.7042242 
+      nodeicov.scale(log(population)) 
+                            0.1769896 
+                  edgecov.log_dist_km 
+                            0.6318245 
+                       gwideg.fixed.1 
+                            0.6810740 
+Joint P-value (lower = worse):  0.03232888 
+Chain 2 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                            0.8433721 
+nodeocov.scale(female_vulnerable_emp) 
+                            2.2038459 
+                    gwesp.OTP.fixed.1 
+                            1.0474412 
+       nodeocov.scale(log(gdppc_ppp)) 
+                           -2.2391627 
+       nodeicov.scale(log(gdppc_ppp)) 
+                           -1.3980055 
+      nodeocov.scale(log(population)) 
+                            3.8681075 
+      nodeicov.scale(log(population)) 
+                            0.8283076 
+                  edgecov.log_dist_km 
+                            1.1519923 
+                       gwideg.fixed.1 
+                            0.6614977 
+
+Individual P-values (lower = worse):
+                                edges 
+                         0.3990203815 
+nodeocov.scale(female_vulnerable_emp) 
+                         0.0275351806 
+                    gwesp.OTP.fixed.1 
+                         0.2948961372 
+       nodeocov.scale(log(gdppc_ppp)) 
+                         0.0251453322 
+       nodeicov.scale(log(gdppc_ppp)) 
+                         0.1621114112 
+      nodeocov.scale(log(population)) 
+                         0.0001096833 
+      nodeicov.scale(log(population)) 
+                         0.4074963350 
+                  edgecov.log_dist_km 
+                         0.2493242454 
+                       gwideg.fixed.1 
+                         0.5082931602 
+Joint P-value (lower = worse):  0.008047483 
+Chain 3 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                            0.8060648 
+nodeocov.scale(female_vulnerable_emp) 
+                            2.4395113 
+                    gwesp.OTP.fixed.1 
+                            0.8769276 
+       nodeocov.scale(log(gdppc_ppp)) 
+                           -2.4850721 
+       nodeicov.scale(log(gdppc_ppp)) 
+                            0.3443396 
+      nodeocov.scale(log(population)) 
+                            0.4629028 
+      nodeicov.scale(log(population)) 
+                            1.3845639 
+                  edgecov.log_dist_km 
+                            0.8177544 
+                       gwideg.fixed.1 
+                           -1.2899501 
+
+Individual P-values (lower = worse):
+                                edges 
+                           0.42020547 
+nodeocov.scale(female_vulnerable_emp) 
+                           0.01470714 
+                    gwesp.OTP.fixed.1 
+                           0.38052594 
+       nodeocov.scale(log(gdppc_ppp)) 
+                           0.01295252 
+       nodeicov.scale(log(gdppc_ppp)) 
+                           0.73059092 
+      nodeocov.scale(log(population)) 
+                           0.64343402 
+      nodeicov.scale(log(population)) 
+                           0.16618586 
+                  edgecov.log_dist_km 
+                           0.41349746 
+                       gwideg.fixed.1 
+                           0.19706797 
+Joint P-value (lower = worse):  0.07680187 
+Chain 4 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                           -0.8832292 
+nodeocov.scale(female_vulnerable_emp) 
+                           -0.6082598 
+                    gwesp.OTP.fixed.1 
+                           -0.7072959 
+       nodeocov.scale(log(gdppc_ppp)) 
+                            1.4759158 
+       nodeicov.scale(log(gdppc_ppp)) 
+                            0.8568941 
+      nodeocov.scale(log(population)) 
+                            0.1369216 
+      nodeicov.scale(log(population)) 
+                           -0.5770419 
+                  edgecov.log_dist_km 
+                           -0.6334451 
+                       gwideg.fixed.1 
+                           -1.5873263 
+
+Individual P-values (lower = worse):
+                                edges 
+                            0.3771124 
+nodeocov.scale(female_vulnerable_emp) 
+                            0.5430152 
+                    gwesp.OTP.fixed.1 
+                            0.4793826 
+       nodeocov.scale(log(gdppc_ppp)) 
+                            0.1399665 
+       nodeicov.scale(log(gdppc_ppp)) 
+                            0.3915034 
+      nodeocov.scale(log(population)) 
+                            0.8910928 
+      nodeicov.scale(log(population)) 
+                            0.5639112 
+                  edgecov.log_dist_km 
+                            0.5264430 
+                       gwideg.fixed.1 
+                            0.1124388 
+Joint P-value (lower = worse):  0.3089017 
+Chain 5 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                           -3.5808092 
+nodeocov.scale(female_vulnerable_emp) 
+                           -1.3664760 
+                    gwesp.OTP.fixed.1 
+                           -4.6874992 
+       nodeocov.scale(log(gdppc_ppp)) 
+                            0.5986686 
+       nodeicov.scale(log(gdppc_ppp)) 
+                           -2.6774817 
+      nodeocov.scale(log(population)) 
+                           -3.3561775 
+      nodeicov.scale(log(population)) 
+                           -2.9644780 
+                  edgecov.log_dist_km 
+                           -3.9583381 
+                       gwideg.fixed.1 
+                            0.4015323 
+
+Individual P-values (lower = worse):
+                                edges 
+                         3.425318e-04 
+nodeocov.scale(female_vulnerable_emp) 
+                         1.717896e-01 
+                    gwesp.OTP.fixed.1 
+                         2.765638e-06 
+       nodeocov.scale(log(gdppc_ppp)) 
+                         5.493939e-01 
+       nodeicov.scale(log(gdppc_ppp)) 
+                         7.417790e-03 
+      nodeocov.scale(log(population)) 
+                         7.902783e-04 
+      nodeicov.scale(log(population)) 
+                         3.031969e-03 
+                  edgecov.log_dist_km 
+                         7.547308e-05 
+                       gwideg.fixed.1 
+                         6.880282e-01 
+Joint P-value (lower = worse):  0.007687089 
+Chain 6 
+
+Fraction in 1st window = 0.1
+Fraction in 2nd window = 0.5 
+
+                                edges 
+                           0.21711586 
+nodeocov.scale(female_vulnerable_emp) 
+                           0.42386060 
+                    gwesp.OTP.fixed.1 
+                           0.20947987 
+       nodeocov.scale(log(gdppc_ppp)) 
+                           0.25300717 
+       nodeicov.scale(log(gdppc_ppp)) 
+                          -0.25625355 
+      nodeocov.scale(log(population)) 
+                           0.09953402 
+      nodeicov.scale(log(population)) 
+                           0.39705393 
+                  edgecov.log_dist_km 
+                           0.18225631 
+                       gwideg.fixed.1 
+                           0.75626373 
+
+Individual P-values (lower = worse):
+                                edges 
+                            0.8281181 
+nodeocov.scale(female_vulnerable_emp) 
+                            0.6716675 
+                    gwesp.OTP.fixed.1 
+                            0.8340736 
+       nodeocov.scale(log(gdppc_ppp)) 
+                            0.8002627 
+       nodeicov.scale(log(gdppc_ppp)) 
+                            0.7977551 
+      nodeocov.scale(log(population)) 
+                            0.9207143 
+      nodeicov.scale(log(population)) 
+                            0.6913277 
+                  edgecov.log_dist_km 
+                            0.8553816 
+                       gwideg.fixed.1 
+                            0.4494911 
+Joint P-value (lower = worse):  0.9246341 
+
+Note: MCMC diagnostics shown here are from the last round of
+  simulation, prior to computation of final parameter
+  estimates. Because the final estimates are refinements of
+  those used for this simulation run, these diagnostics may
+  understate model performance. To directly assess the
+  performance of the final model on in-model statistics,
+  please use the GOF command: gof(ergmFitObject, GOF=~model).
+

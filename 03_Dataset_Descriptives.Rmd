@@ -1,0 +1,419 @@
+---
+title: "Descriptive Measures of the Analysed Network"
+subtitle: "Supporting material - Dataset section"
+output:
+  html_document:
+    df_print: paged
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+**Group Number: 7**
+
+**Names of group members: Renske Bok, Marc Bouwmans, Charlotte Meulendijks, Pranav Murukesh Saritha, Himey Pankaj Sankhe**
+
+## Load the data
+
+The enriched dataset from Submission 2 (176 countries) is loaded and turned into the analysed network with the same steps as `model_final.R`.
+
+```{r load}
+OUT_DIR   <- "output/"
+SHR_MIN   <- 0.0001    # 0.01% of the origin's female population
+MIN_WOMEN <- 100       # minimum number of women in a corridor
+
+net_raw <- readRDS(paste0(OUT_DIR, "un_migration_2015_enriched.rds"))
+
+(class(net_raw))
+```
+
+## From the enriched dataset to the analysed network
+
+Countries without GDP data are dropped, because an ERGM cannot handle missing values. A directed tie A → B is kept when the women born in A who live in B make up at least 0.01% of A's female population (approximated as half its population) and number at least 100.
+
+```{r threshold}
+# 1. Drop the countries without GDP data (ERGM cannot handle missing values)
+no_gdp <- which(is.na(snafun::extract_vertex_attribute(net_raw, "gdppc_ppp")))
+snafun::extract_vertex_attribute(net_raw, "country")[no_gdp]   # which countries are dropped
+net <- snafun::remove_vertices(net_raw, no_gdp)
+
+# 2. Number of women on every tie (female migrant stock A -> B)
+women <- snafun::extract_edge_attribute(net, "female_2015")
+sum(is.na(women))           # ties without a female count (0 in our data)
+women[is.na(women)] <- 0    # safeguard: a missing count can never create a tie
+
+# 3. Sent-home ratio: women from A living in B, as a share of A's female population
+origin     <- igraph::ends(net, igraph::E(net), names = FALSE)[, 1]   # origin of every tie
+female_pop <- snafun::extract_vertex_attribute(net, "population") / 2
+shr        <- women / female_pop[origin]
+
+# 4. Keep a tie only if SHR >= 0.01% and at least 100 women
+keep <- shr >= SHR_MIN & women >= MIN_WOMEN
+sum(is.na(keep))            # ties with an unknown result after thresholding (0 in our data)
+keep[is.na(keep)] <- FALSE  # safeguard: unknown values never count as a tie
+sum(keep)                   # number of ties kept
+
+# 5. Share of migrant women the analysed network retains (%)
+#    base = all female migrant stocks between the 172 countries before binary thresholding
+round(100 * sum(women[keep]) / sum(women), 1)
+
+#    for comparison: base = all female migrant stocks between the 176 countries (Submission 2)
+round(100 * sum(women[keep]) /
+        sum(snafun::extract_edge_attribute(net_raw, "female_2015"), na.rm = TRUE), 1)
+
+# keep a copy of the 172-country network before the threshold (for Table 1)
+net_172_all <- net
+# 6. Remove all ties that do not pass the threshold
+net <- igraph::delete_edges(net, which(!keep))
+```
+
+## Network measures
+
+The analysed network is binary, so the weights are removed before the summary.
+
+```{r summary}
+net_bin <- igraph::delete_edge_attr(net, "weight")
+
+stats <- snafun::g_summary(net_bin)
+stats
+```
+
+## Type and number of nodes
+
+**Type:** Countries (UN member states with at least 150,000 inhabitants and available GDP data)
+
+```{r nodes}
+stats$number_of_vertices
+```
+
+## Type and number of edges
+
+**Type:** Female migrant-stock corridors - a directed tie A → B means that at least 0.01% of A's women, and at least 100 women, lived in B in 2015
+
+```{r edges}
+stats$number_of_edges
+```
+
+## Directed or undirected
+
+```{r directed}
+snafun::is_directed(net_bin)
+```
+
+## Density
+
+```{r density}
+stats$density
+```
+
+## Number of isolates
+
+```{r isolates}
+stats$number_of_isolates
+```
+
+## Reciprocity and transitivity
+
+Reciprocity is the share of ties that go both ways; transitivity is the share of directed two-paths A → k → B that are closed by a tie A → B.
+
+```{r recip-trans}
+igraph::reciprocity(net_bin)
+sna::gtrans(as.matrix(igraph::as_adjacency_matrix(net_bin)))
+```
+
+## Degree distributions
+
+```{r degrees, fig.width = 10, fig.height = 4}
+# in-degree = incoming corridors (country as destination)
+# out-degree = outgoing corridors (country as origin)
+in_deg  <- igraph::degree(net_bin, mode = "in")
+out_deg <- igraph::degree(net_bin, mode = "out")
+
+summary(in_deg)
+summary(out_deg)
+sum(in_deg == 0)    # countries without an incoming corridor (not isolates: they still send)
+
+graphics::par(mfrow = c(1, 2))
+graphics::hist(in_deg, breaks = 30, col = "grey20", border = "white",
+               main = "In-degree (destination)", xlab = "Number of incoming corridors",
+               ylab = "Number of countries")
+graphics::box(bty = "l")    # draw the axes over the full width of the plot
+graphics::hist(out_deg, breaks = 30, col = "grey20", border = "white",
+               main = "Out-degree (origin)", xlab = "Number of outgoing corridors",
+               ylab = "Number of countries")
+graphics::box(bty = "l")
+```
+
+Largest destinations and origins:
+
+```{r top-countries}
+country <- snafun::extract_vertex_attribute(net_bin, "country")
+
+utils::head(data.frame(country, in_degree = in_deg)[order(-in_deg), ], 10)
+utils::head(data.frame(country, out_degree = out_deg)[order(-out_deg), ], 10)
+```
+Countries without incoming corridors (sources):
+
+```{r sources-table}
+# countries that send corridors but receive none (in-degree 0)
+vert <- igraph::as_data_frame(net_bin, what = "vertices")
+
+sources <- data.frame(
+  Country                      = vert$country,
+  Subregion                    = vert$sub_region,
+  `Population (millions)`      = round(vert$population / 1e6, 1),
+  `GDP per capita (PPP, $)`    = format(round(vert$gdppc_ppp), big.mark = ","),
+  `Outgoing corridors`         = out_deg,
+  check.names = FALSE
+)[in_deg == 0, ]
+
+sources <- sources[order(sources$`Population (millions)`), ]
+knitr::kable(sources, row.names = FALSE,
+             caption = "Countries without incoming female migrant-stock corridors")
+```
+
+
+## Centrality measures
+
+Overview with snafun (as in Submission 2). Eccentricity can only take a few whole-number values here, so its panel looks like stripes; the histograms below show it more clearly.
+
+```{r centralities}
+snafun::plot_centralities(net_bin, mode = "out")
+```
+
+Histograms of the main centrality measures. The network is binary, so no weights are used.
+
+```{r centrality-histograms, fig.width = 10, fig.height = 7}
+total_deg <- igraph::degree(net_bin, mode = "all")                     # in + out
+betw      <- igraph::betweenness(net_bin, directed = TRUE, weights = NA)
+clos      <- igraph::closeness(net_bin, mode = "out", weights = NA)
+ecc       <- igraph::eccentricity(net_bin, mode = "out")
+
+summary(total_deg)
+summary(betw)
+summary(clos)
+table(ecc)          # number of countries per eccentricity value
+
+graphics::par(mfrow = c(2, 2))
+
+graphics::hist(total_deg, breaks = 30, col = "grey20", border = "white",
+               main = "Total degree (in + out)", xlab = "Number of corridors",
+               ylab = "Number of countries")
+graphics::box(bty = "l")
+graphics::hist(betw, breaks = 30, col = "grey20", border = "white",
+               main = "Betweenness", xlab = "Betweenness", ylab = "Number of countries")
+graphics::box(bty = "l")
+graphics::hist(clos, breaks = 30, col = "grey20", border = "white",
+               main = "Closeness", xlab = "Closeness", ylab = "Number of countries")
+graphics::box(bty = "l")
+graphics::barplot(table(ecc), col = "grey20", border = "white",
+                  main = "Eccentricity", xlab = "Longest shortest path (steps)",
+                  ylab = "Number of countries")
+```
+
+## Triad census
+
+```{r triads}
+stats$triad_census
+```
+
+## Node attributes
+
+The attributes used in the final model.
+
+```{r attributes}
+vuln <- snafun::extract_vertex_attribute(net_bin, "female_vulnerable_emp")
+gdp  <- snafun::extract_vertex_attribute(net_bin, "gdppc_ppp")
+pop  <- snafun::extract_vertex_attribute(net_bin, "population")
+
+summ <- function(v) round(c(mean = mean(v), sd = stats::sd(v), min = min(v), max = max(v)), 2)
+
+rbind(female_vulnerable_emp_pct = summ(vuln),
+      gdp_per_capita_ppp        = summ(gdp),
+      population_millions       = summ(pop / 1e6))
+
+# correlation matrix of the node covariates used in the model
+cor_vars <- data.frame(`Vulnerable\nemployment` = vuln,
+                       `log GDP\nper capita`    = log(gdp),
+                       `log\npopulation`        = log(pop),
+                       check.names = FALSE)
+
+cor_mat <- round(stats::cor(cor_vars), 2)
+cor_mat
+```
+
+```{r correlation-plot, fig.width = 7, fig.height = 6}
+# coloured matrix: blue = negative, white = 0, red = positive
+n_var <- ncol(cor_mat)
+pal   <- grDevices::colorRampPalette(c("#2166AC", "white", "#B2182B"))(201)
+z     <- t(cor_mat[n_var:1, ])                       # first variable in the top row
+
+graphics::par(mfrow = c(1, 1), mar = c(1, 8, 5, 2))
+graphics::image(1:n_var, 1:n_var, z, col = pal, zlim = c(-1, 1),
+                axes = FALSE, xlab = "", ylab = "", asp = 1)
+graphics::abline(h = 0.5:(n_var + 0.5), v = 0.5:(n_var + 0.5), col = "white", lwd = 3)   # white grid
+
+graphics::text(1:n_var, n_var + 0.75, labels = colnames(cor_mat), xpd = TRUE, cex = 0.85)          # column labels on top
+graphics::axis(2, at = 1:n_var, labels = rev(rownames(cor_mat)), tick = FALSE, las = 1, cex.axis = 0.85)
+
+cells <- expand.grid(x = 1:n_var, y = 1:n_var)                                           # value in every cell
+vals  <- z[cbind(cells$x, cells$y)]
+graphics::text(cells$x, cells$y, sprintf("%.2f", vals), font = 2,
+               col = ifelse(abs(vals) > 0.6, "white", "black"))
+```
+
+Distributions of the node covariates (log scales as in the model):
+
+```{r attribute-plots, fig.width = 6, fig.height = 4}
+# density curve with shaded area; the rug marks show the individual countries
+dens_plot <- function(x, main, xlab, from, to, at = NULL, labels = TRUE) {
+  d <- stats::density(x, from = from, to = to)     # curve only over the observed range
+  graphics::plot(d, main = main, xlab = xlab, ylab = "Density", bty = "l",
+                 xaxt = if (is.null(at)) "s" else "n",
+                 ylim = c(0, max(d$y) * 1.05), zero.line = FALSE)
+  graphics::polygon(c(d$x, rev(d$x)), c(d$y, rep(0, length(d$y))), col = "grey85", border = NA)
+  graphics::lines(d, lwd = 2)
+  graphics::rug(x, col = "grey40")
+  if (!is.null(at)) graphics::axis(1, at = at, labels = labels)
+}
+
+graphics::par(mfrow = c(1,1), mar = c(5, 4.5, 3, 1))
+
+# 1. Female vulnerable employment (% of employed women), bounded by 0 and 100
+dens_plot(vuln, "Female vulnerable employment", "% of employed women", 0, 100)
+
+# 2. GDP per capita (PPP, current international $), on a log scale as in the model
+tk <- c(1000, 2000, 5000, 10000, 20000, 50000, 100000)
+dens_plot(log10(gdp), "GDP per capita (PPP)", "Current international $ (log scale)",
+          min(log10(gdp)), max(log10(gdp)),
+          at = log10(tk), labels = format(tk, big.mark = ",", scientific = FALSE))
+
+# 3. Population (millions of inhabitants), on a log scale as in the model
+tp <- c(0.1, 1, 10, 100, 1000)
+dens_plot(log10(pop / 1e6), "Population", "Millions of inhabitants (log scale)",
+          min(log10(pop / 1e6)), max(log10(pop / 1e6)), at = log10(tp), labels = tp)
+```
+
+## Dyadic covariate: distance
+
+`dist_km` is the population-weighted average distance between the two countries' largest cities. It enters the model as a log-distance matrix for all 29,412 country pairs, so it is described over all pairs rather than only the existing ties.
+
+```{r distance}
+# distance as a dyadic covariate: one value for every pair of countries (as in model_final.R)
+geo <- utils::read.csv(paste0(OUT_DIR, "geodist_PSW24.csv"))
+iso <- snafun::extract_vertex_attribute(net_bin, "iso3")
+key <- paste(geo$countrycode_1, geo$countrycode_2)
+n   <- length(iso)
+
+dist_km <- matrix(NA, n, n)
+for (i in 1:n) {
+  k <- match(paste(iso[i], iso), key)
+  dist_km[i, ] <- geo$avg_distance_km[k]
+}
+diag(dist_km) <- NA                     # no distance from a country to itself
+
+summ(dist_km[!is.na(dist_km)])          # distance (km) over all country pairs
+sum(is.na(dist_km)) - n                 # pairs without a distance (should be 0)
+```
+
+## Table: network measures
+
+```{r report-table}
+in_deg  <- igraph::degree(net_bin, mode = "in")
+out_deg <- igraph::degree(net_bin, mode = "out")
+
+report_table <- data.frame(
+    Measure = c("Number of vertices", "Number of edges", "Density",
+              "Reciprocity", "Transitivity",
+              "In-degree: median (maximum)", "Out-degree: median (range)",
+              "In-degree centralization", "Out-degree centralization",
+              "Number of isolates",
+              "Largest strongly connected component", "Average path length"),
+  Value = c(igraph::vcount(net_bin),
+            format(igraph::ecount(net_bin), big.mark = ","),
+            round(igraph::edge_density(net_bin), 3),
+            round(igraph::reciprocity(net_bin), 3),
+            round(sna::gtrans(as.matrix(igraph::as_adjacency_matrix(net_bin))), 3),
+            paste0(stats::median(in_deg), " (", max(in_deg), ")"),
+            paste0(stats::median(out_deg), " (", min(out_deg), "-", max(out_deg), ")"),
+            round(igraph::centr_degree(net_bin, mode = "in",  loops = FALSE)$centralization, 2),
+            round(igraph::centr_degree(net_bin, mode = "out", loops = FALSE)$centralization, 2),
+            stats$number_of_isolates,
+            max(igraph::components(net_bin, mode = "strong")$csize),
+            round(igraph::mean_distance(net_bin, directed = TRUE), 2)))
+
+knitr::kable(report_table)
+```
+## Table: variables used in the model
+
+```{r table-model-variables}
+dist_all <- dist_km[!is.na(dist_km)]    # distance over all country pairs (matrix from the distance chunk)
+
+stat_row <- function(x, digits) {
+  formatC(c(mean(x), stats::sd(x), min(x), max(x)), format = "f",
+          digits = digits, big.mark = ",")
+}
+
+model_vars <- data.frame(
+  Variable = c("Female vulnerable employment", "GDP per capita, PPP", "Population", "Distance (dyadic)"),
+  Unit     = c("% of employed women", "current international $", "millions", "km"),
+  Source   = c("World Bank (ILO modelled estimate)", "World Bank", "World Bank", "Pellegrino et al. (2025)"),
+  Role     = c("H1 (origin)", "Control (origin, destination)", "Control (origin, destination)",
+               "Control (country pair)"),
+  rbind(stat_row(vuln, 1), stat_row(gdp, 0), stat_row(pop / 1e6, 1), stat_row(dist_all, 0)))
+names(model_vars)[5:8] <- c("Mean", "SD", "Min", "Max")
+
+knitr::kable(model_vars, row.names = FALSE,
+             caption = "Variables used in the final model (172 countries; distance over all 29,412 country pairs)")
+```
+## Table: all attributes of the enriched dataset
+
+Attributes used in the final model are shown in bold.
+
+```{r table-all-attributes}
+all_attributes <- data.frame(
+  Attribute = c("name, country, code, iso3", "region, sub_region",
+                "female_vulnerable_emp", "female_lfp", "lfp_ratio_fm", "female_services_emp",
+                "women_parliament", "unemployment",
+                "population", "fertility_rate", "adolescent_fertility", "female_life_exp",
+                "oldage_dependency", "pop65_share, pop80_share", "nurses_midwives", "urban_share",
+                "gdppc_ppp", "gcc_kafala",
+                "immigrants_2015, emigrants_2015", "female_share_immig, female_share_emig",
+                "n_origin_countries, n_destination_countries", "emigration_rate",
+                "female_2015", "weight, male_2015", "female_share_2015",
+                "total_1990, male_1990, female_1990", "dist_km", "border"),
+  Description = c("Country identifiers and names", "UN geographic region",
+                  "Female vulnerable employment (% of employed women)",
+                  "Female labour force participation (%)",
+                  "Ratio of female to male labour force participation (%)",
+                  "Women employed in services (% of female employment)",
+                  "Seats in parliament held by women (%)", "Unemployment (% of labour force)",
+                  "Total population", "Births per woman", "Births per 1,000 women aged 15-19",
+                  "Female life expectancy (years)", "People aged 65+ per 100 working-age",
+                  "Share of population aged 65+ / 80+ (%)", "Nurses and midwives per 1,000 people",
+                  "Urban population (%)",
+                  "GDP per capita, PPP (current international $)",
+                  "Gulf state with kafala system (dummy)",
+                  "Total immigrants / emigrants", "Female share of immigrants / emigrants",
+                  "Number of origin / destination countries", "Emigrants as % of population",
+                  "Women born in A living in B, 2015 (defines the ties)",
+                  "Total and male migrant stock, 2015", "Female share of the corridor",
+                  "Migrant stocks in 1990", "Population-weighted distance (km)",
+                  "Shared land border (dummy, 2 values corrected)"),
+  Level  = c(rep("Node", 22), rep("Edge", 6)),
+  Source = c("UN DESA / ISO", "UN DESA", rep("World Bank", 14), "World Bank", "GCC countries self coded",
+             rep("Derived from UN DESA", 4), "UN DESA", "UN DESA", "Derived from UN DESA",
+             "UN DESA", "Pellegrino et al. (2025)", "Pellegrino et al. (2025)"))
+
+all_attributes$Source[3] <- "World Bank (ILO)"
+
+# bold the attributes used in the final model
+used <- all_attributes$Attribute %in% c("female_vulnerable_emp", "population", "gdppc_ppp",
+                                        "female_2015", "dist_km")
+all_attributes[used, ] <- lapply(all_attributes[used, ], function(x) paste0("**", x, "**"))
+
+knitr::kable(all_attributes, row.names = FALSE,
+             caption = "All attributes of the enriched dataset (model variables in bold)")
+```

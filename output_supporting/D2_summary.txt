@@ -1,0 +1,56 @@
+Call:
+ergm::ergm(formula = nw ~ edges + nodeocov(~scale(female_vulnerable_emp)) + 
+    dgwesp(1, fixed = TRUE, type = "OTP") + nodeocov(~scale(log(gdppc_ppp))) + 
+    nodeicov(~scale(log(gdppc_ppp))) + nodeocov(~scale(log(population))) + 
+    nodeicov(~scale(log(population))) + edgecov(log_dist_km) + 
+    gwidegree(1, fixed = TRUE), control = control)
+
+Monte Carlo Maximum Likelihood Results:
+
+                                      Estimate Std. Error MCMC %
+edges                                  2.28972    0.31394      0
+nodeocov.scale(female_vulnerable_emp) -0.03756    0.04143      0
+gwesp.OTP.fixed.1                      1.76596    0.05827      0
+nodeocov.scale(log(gdppc_ppp))        -0.15196    0.04158      0
+nodeicov.scale(log(gdppc_ppp))         1.35540    0.03783      0
+nodeocov.scale(log(population))       -0.02973    0.02112      0
+nodeicov.scale(log(population))        0.84601    0.02488      0
+edgecov.log_dist_km                   -1.19251    0.02617      0
+gwideg.fixed.1                         7.51597    0.40278      0
+                                      z value Pr(>|z|)    
+edges                                   7.293  < 1e-04 ***
+nodeocov.scale(female_vulnerable_emp)  -0.907 0.364534    
+gwesp.OTP.fixed.1                      30.306  < 1e-04 ***
+nodeocov.scale(log(gdppc_ppp))         -3.655 0.000257 ***
+nodeicov.scale(log(gdppc_ppp))         35.826  < 1e-04 ***
+nodeocov.scale(log(population))        -1.408 0.159161    
+nodeicov.scale(log(population))        33.998  < 1e-04 ***
+edgecov.log_dist_km                   -45.562  < 1e-04 ***
+gwideg.fixed.1                         18.660  < 1e-04 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+     Null Deviance: 40774  on 29412  degrees of freedom
+ Residual Deviance: 13260  on 29403  degrees of freedom
+ 
+AIC: 13278  BIC: 13352  (Smaller is better. MC Std. Err. = 1.409)
+                                      Estimate     Odds Std.Error
+edges                                    2.290    9.875     0.314
+nodeocov.scale(female_vulnerable_emp)   -0.038    0.963     0.041
+gwesp.OTP.fixed.1                        1.766    5.847     0.058
+nodeocov.scale(log(gdppc_ppp))          -0.152    0.859     0.042
+nodeicov.scale(log(gdppc_ppp))           1.355    3.877     0.038
+nodeocov.scale(log(population))         -0.030    0.970     0.021
+nodeicov.scale(log(population))          0.846    2.330     0.025
+edgecov.log_dist_km                     -1.193    0.303     0.026
+gwideg.fixed.1                           7.516 1837.204     0.403
+                                       Pval
+edges                                 0.000
+nodeocov.scale(female_vulnerable_emp) 0.365
+gwesp.OTP.fixed.1                     0.000
+nodeocov.scale(log(gdppc_ppp))        0.000
+nodeicov.scale(log(gdppc_ppp))        0.000
+nodeocov.scale(log(population))       0.159
+nodeicov.scale(log(population))       0.000
+edgecov.log_dist_km                   0.000
+gwideg.fixed.1                        0.000

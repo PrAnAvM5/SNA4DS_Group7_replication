@@ -1,0 +1,5 @@
+"rule","ties_kept","out_of","pct_ties_kept","density","women_kept","out_of_women","pct_women_kept"
+"Main: SHR >= 0.01% and >= 100 women",3139,8785,35.7,0.107,102012799,104841838,97.3
+"D1 Fixed: >= 1,000 women",2944,8785,33.5,0.1,103732387,104841838,98.9
+"D2 SHR >= 0.005% and >= 50 women",3893,8785,44.3,0.132,103219055,104841838,98.5
+"D3 SHR top quartile and >= 100 women",2168,8785,24.7,0.074,98279557,104841838,93.7

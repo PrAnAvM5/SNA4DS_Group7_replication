@@ -1,0 +1,36 @@
+Call:
+ergm::ergm(formula = net ~ edges + nodeocov(~scale(log(gdppc_ppp))) + 
+    nodeicov(~scale(log(gdppc_ppp))) + nodeocov(~scale(log(population))) + 
+    nodeicov(~scale(log(population))) + edgecov(log_dist_km), 
+    control = make_ctrl())
+
+Maximum Likelihood Results:
+
+                                Estimate Std. Error MCMC % z value
+edges                            9.99886    0.23936      0  41.773
+nodeocov.scale(log(gdppc_ppp))   0.06628    0.02363      0   2.805
+nodeicov.scale(log(gdppc_ppp))   1.47739    0.03326      0  44.418
+nodeocov.scale(log(population))  0.19721    0.02452      0   8.041
+nodeicov.scale(log(population))  1.04467    0.02686      0  38.892
+edgecov.log_dist_km             -1.55208    0.03018      0 -51.428
+                                Pr(>|z|)    
+edges                            < 1e-04 ***
+nodeocov.scale(log(gdppc_ppp))   0.00503 ** 
+nodeicov.scale(log(gdppc_ppp))   < 1e-04 ***
+nodeocov.scale(log(population))  < 1e-04 ***
+nodeicov.scale(log(population))  < 1e-04 ***
+edgecov.log_dist_km              < 1e-04 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+     Null Deviance: 40774  on 29412  degrees of freedom
+ Residual Deviance: 12721  on 29406  degrees of freedom
+ 
+AIC: 12733  BIC: 12783  (Smaller is better. MC Std. Err. = 0)
+                                Estimate      Odds Std.Error  Pval
+edges                              9.999 22004.450     0.239 0.000
+nodeocov.scale(log(gdppc_ppp))     0.066     1.068     0.024 0.005
+nodeicov.scale(log(gdppc_ppp))     1.477     4.380     0.033 0.000
+nodeocov.scale(log(population))    0.197     1.218     0.025 0.000
+nodeicov.scale(log(population))    1.045     2.843     0.027 0.000
+edgecov.log_dist_km               -1.552     0.212     0.030 0.000

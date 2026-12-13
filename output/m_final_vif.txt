@@ -1,0 +1,16 @@
+nodeocov.scale(female_vulnerable_emp) 
+                                 4.10 
+                    gwesp.OTP.fixed.1 
+                                 1.29 
+       nodeocov.scale(log(gdppc_ppp)) 
+                                 4.00 
+       nodeicov.scale(log(gdppc_ppp)) 
+                                 2.32 
+      nodeocov.scale(log(population)) 
+                                 1.20 
+      nodeicov.scale(log(population)) 
+                                 1.80 
+                  edgecov.log_dist_km 
+                                 2.06 
+                       gwideg.fixed.1 
+                                 1.82 
