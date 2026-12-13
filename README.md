@@ -43,8 +43,9 @@ Set the working directory to this folder before running a script.
 
 ## R packages
 
-`ergm`, `network`, `snafun`, `igraph`, `sna`, `texreg`, `ggplot2`, `scales`, `knitr`,
-and `WDI` and `countrycode` for script 01. Functions are called as `package::function()`.
+`ergm`, `network`, `snafun`, `igraph`, `sna`, `texreg`, `ggplot2`, `scales`, `knitr` and `rmarkdown`
+(scripts 02–05), plus `WDI` and `countrycode` (script 01). Functions are called as
+`package::function()`, so no `library()` calls are needed. Tested with R 4.3 and ergm 4.6.
 
 ## Results
 

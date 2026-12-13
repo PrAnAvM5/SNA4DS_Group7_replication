@@ -316,11 +316,8 @@ diag(dist_km) <- NA                     # no distance from a country to itself
 
 summ(dist_km[!is.na(dist_km)])          # distance (km) over all country pairs
 sum(is.na(dist_km)) - n                 # pairs without a distance (should be 0)
-```
 
-## Table: network measures
-
-```{r report-table}
+```{r }
 in_deg  <- igraph::degree(net_bin, mode = "in")
 out_deg <- igraph::degree(net_bin, mode = "out")
 
